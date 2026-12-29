@@ -1,0 +1,39 @@
+
+package com.soundcloud.widget
+
+import android.appwidget.AppWidgetManager
+import android.appwidget.AppWidgetProvider
+import android.content.Context
+import android.widget.RemoteViews
+
+class MusicWidget : AppWidgetProvider() {
+
+    override fun onUpdate(
+        context: Context,
+        appWidgetManager: AppWidgetManager,
+        appWidgetIds: IntArray
+    ) {
+        for (appWidgetId in appWidgetIds) {
+
+            val views = RemoteViews(
+                context.packageName,
+                R.layout.widget_music
+            )
+
+            views.setTextViewText(
+                R.id.track_title,
+                "SoundCloud"
+            )
+
+            views.setTextViewText(
+                R.id.track_artist,
+                "Ожидание музыки..."
+            )
+
+            appWidgetManager.updateAppWidget(
+                appWidgetId,
+                views
+            )
+        }
+    }
+}
